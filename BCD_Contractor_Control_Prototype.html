@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCD Contractor Control — Prototype</title>
+<style>
+:root{--navy:#10253f;--navy2:#183958;--blue:#2767a8;--gold:#d4a83f;--bg:#f3f6fa;--ink:#17283b;--muted:#708095;--line:#e2e8f0;--white:#fff;--green:#16845b;--amber:#b7791f;--red:#bd4545}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:40px;height:40px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px}.brand strong{font-size:17px;letter-spacing:1.8px}.brand small{display:block;color:#b8c7d8;font-size:10px;letter-spacing:1.5px}.navlabel{color:#8fa4ba;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px;margin:8px 0}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c8d4e1;text-align:left;padding:12px;border-radius:9px;margin:3px 0}.nav button.active,.nav button:hover{background:#244461;color:white}.nav .ico{width:19px;text-align:center}.sidefoot{margin-top:auto;border-top:1px solid #36516a;padding:16px 8px;color:#aebfd0;font-size:12px}.main{flex:1;min-width:0}.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3}.crumb{color:var(--muted)}.topright{display:flex;align-items:center;gap:18px}.avatar{width:34px;height:34px;border-radius:50%;background:#e6edf5;color:var(--navy);display:grid;place-items:center;font-weight:700}.content{padding:28px 32px;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.h1{font-size:27px;font-weight:750;letter-spacing:-.6px;margin:5px 0}.sub{color:var(--muted);max-width:720px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.gold{background:var(--gold);border-color:var(--gold);color:#17283b}.btn.small{padding:6px 9px;font-size:12px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 8px #132d4610}.statlabel{color:var(--muted);font-size:12px}.statval{font-size:25px;font-weight:760;margin:7px 0}.delta{font-size:11px;color:var(--green)}.two{grid-template-columns:1.45fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.cardhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.cardhead h3{margin:0;font-size:15px}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #edf1f5;font-size:13px}tr:last-child td{border-bottom:0}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.green{background:#e7f5ee;color:#16734f}.amber{background:#fff4dc;color:#986414}.red{background:#fdecec;color:#a73535}.bluepill{background:#eaf2fb;color:#245c96}.barrow{display:grid;grid-template-columns:105px 1fr 70px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.bar{height:9px;background:#edf1f5;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f5}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:5px;flex:none}.activity:last-child{border:0}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.search{border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:230px;background:white}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white}.field textarea{min-height:86px;resize:vertical}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.notice{padding:12px 14px;border-radius:9px;background:#edf4fb;color:#315a80;font-size:12px;margin-bottom:16px}.empty{padding:35px;text-align:center;color:var(--muted)}.progress{height:7px;background:#edf1f5;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}.modalback{display:none;position:fixed;inset:0;background:#0b1b2d88;z-index:9;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{background:white;border-radius:14px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 6px}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:white;padding:12px 18px;border-radius:9px;display:none;z-index:20}.footer{color:#97a4b2;font-size:11px;margin-top:22px}
+@media(max-width:1000px){.sidebar{width:210px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:12px;gap:10px}.brand{padding:4px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.topbar{height:56px;padding:0 15px}.content{padding:20px 14px}.heading{display:block}.heading .btn{margin-top:12px}.stats{gap:9px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.tablewrap{overflow:auto}table{min-width:650px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">B</div><div><strong>BCD</strong><small>BUSINESS CONTROL DESK</small></div></div>
+ <div class="navlabel">Workspace</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="overview"><span class="ico">▦</span> Overview</button>
+  <button data-view="claims"><span class="ico">↗</span> Claims & invoices</button>
+  <button data-view="suppliers"><span class="ico">▤</span> Suppliers & procurement</button>
+  <button data-view="projects"><span class="ico">⌂</span> Projects</button>
+  <button data-view="documents"><span class="ico">▧</span> Documents</button>
+  <button data-view="reports"><span class="ico">▥</span> Reports & control</button>
+ </nav>
+ <div class="sidefoot">CONSTRUCTION & ENGINEERING<br><strong style="color:#fff">Pilot workspace · Demo data</strong></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Workspace / <strong id="crumb">Overview</strong></div><div class="topright"><span class="muted">Demo Contractor (Pty) Ltd</span><div class="avatar">DC</div></div></header>
+ <div class="content">
+  <section class="view active" id="overview">
+   <div class="heading"><div><div class="eyebrow">Business control centre</div><div class="h1">Good morning, Demo Contractor.</div><div class="sub">Your operational and financial administration at a glance. Review exceptions, follow up outstanding claims and keep project records moving.</div></div><button class="btn primary" onclick="openClaim()">＋ Add claim / invoice</button></div>
+   <div class="grid stats">
+    <div class="card"><div class="statlabel">Outstanding claims & invoices</div><div class="statval" id="statClaims">R840,000</div><div class="delta">Across active projects</div></div>
+    <div class="card"><div class="statlabel">Supplier obligations</div><div class="statval" id="statSuppliers">R320,000</div><div class="delta">Recorded commitments</div></div>
+    <div class="card"><div class="statlabel">Active projects</div><div class="statval" id="statProjects">8</div><div class="delta">Project register</div></div>
+    <div class="card"><div class="statlabel">Items requiring attention</div><div class="statval" id="statAttention">12</div><div class="delta" style="color:var(--amber)">Review this week</div></div>
+   </div>
+   <div class="grid two">
+    <div class="card"><div class="cardhead"><h3>Claims-to-cash position</h3><span class="pill bluepill">Illustrative</span></div>
+     <div class="barrow"><span>Current</span><div class="bar"><i style="width:42%"></i></div><b>R350k</b></div>
+     <div class="barrow"><span>1–30 days</span><div class="bar"><i style="width:28%"></i></div><b>R235k</b></div>
+     <div class="barrow"><span>31–60 days</span><div class="bar"><i style="width:18%"></i></div><b>R150k</b></div>
+     <div class="barrow"><span>60+ days</span><div class="bar"><i style="width:13%"></i></div><b>R105k</b></div>
+     <div class="footer">Ageing is based on demo records and must be reconciled to the accounting source before use.</div>
+    </div>
+    <div class="card"><div class="cardhead"><h3>Management attention</h3><span class="muted">This week</span></div>
+     <div class="activity"><span class="dot"></span><div><b>5 claims require follow-up</b><div class="muted">Confirm submission acknowledgement and status.</div></div></div>
+     <div class="activity"><span class="dot" style="background:var(--red)"></span><div><b>3 documents nearing expiry</b><div class="muted">Insurance and compliance records.</div></div></div>
+     <div class="activity"><span class="dot" style="background:var(--amber)"></span><div><b>7 supplier invoices due</b><div class="muted">Approval and payment dates need review.</div></div></div>
+     <div class="activity"><span class="dot" style="background:var(--green)"></span><div><b>2 deliveries need matching</b><div class="muted">Compare PO, delivery note and invoice.</div></div></div>
+    </div>
+   </div>
+   <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Recent claims & invoices</h3><button class="btn small" onclick="showView('claims')">View register →</button></div><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Project</th><th>Customer</th><th>Amount</th><th>Submitted</th><th>Status</th></tr></thead><tbody id="recentClaims"></tbody></table></div></div>
+  </section>
+  <section class="view" id="claims">
+   <div class="heading"><div><div class="eyebrow">BCD Cashflow</div><div class="h1">Claims & invoices</div><div class="sub">Track submitted claims, invoices, supporting documents, acknowledgements and payment status.</div></div><button class="btn primary" onclick="openClaim()">＋ Add claim / invoice</button></div>
+   <div class="notice">Administrative tracking only. Claim amounts, contractual entitlement, accounting treatment and payment decisions remain subject to customer-authorised review.</div>
+   <div class="toolbar"><input class="search" id="claimSearch" placeholder="Search reference, project or customer…" oninput="renderClaims()"><select class="search" id="claimFilter" onchange="renderClaims()"><option value="">All statuses</option><option>Submitted</option><option>Awaiting documents</option><option>Follow-up due</option><option>Paid</option></select></div>
+   <div class="card"><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Project</th><th>Customer</th><th>Amount</th><th>Submission date</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="claimsRows"></tbody></table></div></div>
+  </section>
+  <section class="view" id="suppliers">
+   <div class="heading"><div><div class="eyebrow">BCD Procurement</div><div class="h1">Suppliers & procurement</div><div class="sub">Maintain supplier obligations and the supporting records behind project purchases.</div></div><button class="btn primary" onclick="openSupplier()">＋ Add supplier invoice</button></div>
+   <div class="grid stats"><div class="card"><div class="statlabel">Recorded obligations</div><div class="statval" id="supplierTotal">R320,000</div></div><div class="card"><div class="statlabel">Due in 7 days</div><div class="statval">R86,500</div></div><div class="card"><div class="statlabel">Awaiting matching</div><div class="statval">2</div></div><div class="card"><div class="statlabel">Approval required</div><div class="statval">4</div></div></div>
+   <div class="card"><div class="cardhead"><h3>Supplier invoice register</h3><span class="pill bluepill">Demo records</span></div><div class="tablewrap"><table><thead><tr><th>Supplier</th><th>Reference</th><th>Project</th><th>Amount</th><th>Due date</th><th>Control status</th></tr></thead><tbody id="supplierRows"></tbody></table></div></div>
+  </section>
+  <section class="view" id="projects">
+   <div class="heading"><div><div class="eyebrow">BCD Project</div><div class="h1">Project register</div><div class="sub">A consolidated administrative view of active projects, key dates and outstanding records.</div></div><button class="btn primary" onclick="openProject()">＋ Add project</button></div>
+   <div class="card"><div class="tablewrap"><table><thead><tr><th>Project</th><th>Client</th><th>Project type</th><th>Project manager</th><th>Progress</th><th>Admin status</th></tr></thead><tbody id="projectRows"></tbody></table></div></div>
+  </section>
+  <section class="view" id="documents">
+   <div class="heading"><div><div class="eyebrow">BCD Compliance</div><div class="h1">Document control</div><div class="sub">Track project evidence and business documents. This prototype stores metadata only; it does not upload files to a secure server.</div></div><button class="btn primary" onclick="openDocument()">＋ Register document</button></div>
+   <div class="notice">Demo limitation: do not enter confidential client, banking, identity or commercially sensitive information. Data is stored in this browser only.</div>
+   <div class="card"><div class="tablewrap"><table><thead><tr><th>Document</th><th>Category</th><th>Related project</th><th>Expiry / review</th><th>Status</th></tr></thead><tbody id="documentRows"></tbody></table></div></div>
+  </section>
+  <section class="view" id="reports">
+   <div class="heading"><div><div class="eyebrow">BCD Intelligence</div><div class="h1">Reports & control</div><div class="sub">A weekly exception report for management review and action.</div></div><button class="btn gold" onclick="downloadReport()">↓ Export CSV report</button></div>
+   <div class="grid three">
+    <div class="card"><div class="statlabel">Claims with no recent update</div><div class="statval">5</div><span class="pill amber">Follow-up</span></div>
+    <div class="card"><div class="statlabel">Incomplete procurement files</div><div class="statval">2</div><span class="pill red">Exception</span></div>
+    <div class="card"><div class="statlabel">Documents requiring renewal</div><div class="statval">3</div><span class="pill amber">Upcoming</span></div>
+   </div>
+   <div class="card" style="margin-top:16px"><div class="cardhead"><h3>Weekly management actions</h3><span class="muted">Illustrative report</span></div>
+    <table><thead><tr><th>Priority</th><th>Issue</th><th>Required action</th><th>Owner</th></tr></thead><tbody>
+    <tr><td><span class="pill red">High</span></td><td>Claim CLM-1042 not acknowledged</td><td>Confirm receipt with customer contact</td><td>Coordinator</td></tr>
+    <tr><td><span class="pill amber">Medium</span></td><td>Supplier delivery note missing</td><td>Request copy and link to PO</td><td>Procurement</td></tr>
+    <tr><td><span class="pill amber">Medium</span></td><td>Insurance certificate approaching expiry</td><td>Request updated certificate</td><td>Business owner</td></tr>
+    </tbody></table>
+   </div>
+  </section>
+  <div class="footer">BCD Contractor Control prototype · Fictional demonstration data · Not connected to accounting, banking, CIDB or external systems.</div>
+ </div>
+</main>
+</div>
+<div class="modalback" id="modal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">BCD workspace</div><h2 id="modalTitle">Add record</h2><div class="muted" id="modalSub">Enter demonstration information.</div></div><button class="btn" onclick="closeModal()">✕</button></div><form id="recordForm" onsubmit="saveRecord(event)"><div id="formFields" class="formgrid" style="margin-top:18px"></div><div class="formactions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const demoClaims=[
+{ref:"CLM-1042",project:"Mthatha Road Upgrade",customer:"Provincial Works Dept.",amount:285000,submitted:"2026-11-12",due:"2026-12-12",status:"Follow-up due"},
+{ref:"INV-2088",project:"Coega Electrical Package",customer:"Main Contractor A",amount:195000,submitted:"2026-11-18",due:"2026-12-18",status:"Submitted"},
+{ref:"CLM-1038",project:"Kariega Water Reticulation",customer:"Municipal Client B",amount:210000,submitted:"2026-10-29",due:"2026-11-28",status:"Awaiting documents"},
+{ref:"INV-2072",project:"Gqeberha Warehouse Works",customer:"Private Client C",amount:150000,submitted:"2026-10-20",due:"2026-11-20",status:"Paid"}
+];
+const demoSuppliers=[
+{supplier:"Eastern Cape Civils Supply",ref:"SUP-5531",project:"Mthatha Road Upgrade",amount:86500,due:"2026-12-03",status:"Approval required"},
+{supplier:"Coastal Electrical Wholesalers",ref:"SUP-5538",project:"Coega Electrical Package",amount:124000,due:"2026-12-08",status:"Matched"},
+{supplier:"Kariega Plant Hire",ref:"SUP-5540",project:"Kariega Water Reticulation",amount:109500,due:"2026-12-15",status:"Awaiting delivery note"}
+];
+const demoProjects=[
+{name:"Mthatha Road Upgrade",client:"Provincial Works Dept.",type:"Roads & civil",manager:"T. Ndlovu",progress:68,status:"2 documents outstanding"},
+{name:"Coega Electrical Package",client:"Main Contractor A",type:"Electrical",manager:"S. Jacobs",progress:42,status:"On track"},
+{name:"Kariega Water Reticulation",client:"Municipal Client B",type:"Water & sanitation",manager:"L. Mbeki",progress:81,status:"Claim documentation"},
+{name:"Gqeberha Warehouse Works",client:"Private Client C",type:"Building",manager:"A. Daniels",progress:95,status:"Close-out"}
+];
+const demoDocs=[
+{name:"Public liability insurance",cat:"Insurance",project:"Company-wide",expiry:"2026-12-12",status:"Expiring soon"},
+{name:"CIDB grading evidence",cat:"Registration",project:"Company-wide",expiry:"2027-04-30",status:"Current"},
+{name:"Completion certificate",cat:"Project evidence",project:"Gqeberha Warehouse Works",expiry:"—",status:"Filed"},
+{name:"Tax compliance evidence",cat:"Tax",project:"Company-wide",expiry:"2026-12-20",status:"Review required"}
+];
+let claims=[...demoClaims],suppliers=[...demoSuppliers],projects=[...demoProjects],docs=[...demoDocs],formType="";
+const money=n=>"R"+Number(n).toLocaleString("en-ZA");
+const pill=s=>{let c=/paid|matched|current|filed|on track/i.test(s)?"green":/follow|expir|approval|review|outstanding|awaiting/i.test(s)?"amber":"bluepill";return `<span class="pill ${c}">${s}</span>`};
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));document.getElementById("crumb").textContent=({overview:"Overview",claims:"Claims & invoices",suppliers:"Suppliers & procurement",projects:"Projects",documents:"Documents",reports:"Reports & control"})[v];renderAll()}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-view]");if(b)showView(b.dataset.view)});
+function renderAll(){renderClaims();renderSuppliers();renderProjects();renderDocs();renderRecent();document.getElementById("statClaims").textContent=money(claims.filter(x=>x.status!=="Paid").reduce((a,x)=>a+x.amount,0));document.getElementById("statSuppliers").textContent=money(suppliers.reduce((a,x)=>a+x.amount,0));document.getElementById("statProjects").textContent=projects.length}
+function renderClaims(){let q=(document.getElementById("claimSearch")?.value||"").toLowerCase(),f=document.getElementById("claimFilter")?.value||"";let rows=claims.filter(x=>(!f||x.status===f)&&[x.ref,x.project,x.customer].join(" ").toLowerCase().includes(q));document.getElementById("claimsRows").innerHTML=rows.map(x=>`<tr><td><b>${x.ref}</b></td><td>${x.project}</td><td>${x.customer}</td><td><b>${money(x.amount)}</b></td><td>${x.submitted}</td><td>${x.due}</td><td>${pill(x.status)}</td><td><button class="btn small" onclick="updateClaim('${x.ref}')">Update</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No matching records.</td></tr>`}
+function renderRecent(){document.getElementById("recentClaims").innerHTML=claims.slice(0,4).map(x=>`<tr><td><b>${x.ref}</b></td><td>${x.project}</td><td>${x.customer}</td><td>${money(x.amount)}</td><td>${x.submitted}</td><td>${pill(x.status)}</td></tr>`).join("")}
+function renderSuppliers(){document.getElementById("supplierRows").innerHTML=suppliers.map(x=>`<tr><td><b>${x.supplier}</b></td><td>${x.ref}</td><td>${x.project}</td><td>${money(x.amount)}</td><td>${x.due}</td><td>${pill(x.status)}</td></tr>`).join("")}
+function renderProjects(){document.getElementById("projectRows").innerHTML=projects.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.client}</td><td>${x.type}</td><td>${x.manager}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="progress" style="width:90px"><i style="width:${x.progress}%"></i></div>${x.progress}%</div></td><td>${pill(x.status)}</td></tr>`).join("")}
+function renderDocs(){document.getElementById("documentRows").innerHTML=docs.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.cat}</td><td>${x.project}</td><td>${x.expiry}</td><td>${pill(x.status)}</td></tr>`).join("")}
+function field(label,name,type="text",required=true,opts=[]){return `<div class="field"><label>${label}</label>${type==="select"?`<select name="${name}" ${required?"required":""}>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input name="${name}" type="${type}" ${required?"required":""}>`}</div>`}
+function openForm(type,title,sub,fields){formType=type;document.getElementById("modalTitle").textContent=title;document.getElementById("modalSub").textContent=sub;document.getElementById("formFields").innerHTML=fields;document.getElementById("modal").classList.add("show")}
+function openClaim(){openForm("claim","Add claim / invoice","Register a claim or invoice for administrative tracking.",field("Reference","ref")+field("Project","project")+field("Customer","customer")+field("Amount (ZAR)","amount","number")+field("Submission date","submitted","date")+field("Due date","due","date")+field("Status","status","select",true,["Submitted","Awaiting documents","Follow-up due","Paid"]))}
+function openSupplier(){openForm("supplier","Add supplier invoice","Record an obligation and its control status.",field("Supplier","supplier")+field("Reference","ref")+field("Project","project")+field("Amount (ZAR)","amount","number")+field("Due date","due","date")+field("Status","status","select",true,["Approval required","Matched","Awaiting delivery note"]))}
+function openProject(){openForm("project","Add project","Create a project administration record.",field("Project name","name")+field("Client","client")+field("Project type","type")+field("Project manager","manager")+field("Progress (%)","progress","number")+field("Administrative status","status"))}
+function openDocument(){openForm("document","Register document","Record document metadata. No file is uploaded.",field("Document name","name")+field("Category","cat","select",true,["Insurance","Registration","Tax","Project evidence","Contract","Other"])+field("Related project","project")+field("Expiry / review date","expiry","date",false)+field("Status","status","select",true,["Current","Expiring soon","Review required","Filed","Missing"]))}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function saveRecord(e){e.preventDefault();let o=Object.fromEntries(new FormData(e.target).entries());if(formType==="claim"||formType==="supplier")o.amount=Number(o.amount);if(formType==="claim")claims.unshift(o);if(formType==="supplier")suppliers.unshift(o);if(formType==="project"){o.progress=Math.max(0,Math.min(100,Number(o.progress)));projects.unshift(o)}if(formType==="document")docs.unshift(o);closeModal();e.target.reset();renderAll();toast("Record added to this demo workspace.")}
+function updateClaim(ref){let x=claims.find(c=>c.ref===ref);let next=prompt("Update status for "+ref+"\nEnter: Submitted, Awaiting documents, Follow-up due or Paid",x.status);if(next&&["Submitted","Awaiting documents","Follow-up due","Paid"].includes(next)){x.status=next;renderAll();toast("Claim status updated.")}}
+function downloadReport(){let rows=[["Reference","Project","Customer","Amount ZAR","Submitted","Due","Status"],...claims.map(x=>[x.ref,x.project,x.customer,x.amount,x.submitted,x.due,x.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="BCD_claims_control_demo.csv";a.click();URL.revokeObjectURL(a.href);toast("CSV report exported.")}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+renderAll();
+</script>
+</body></html>
